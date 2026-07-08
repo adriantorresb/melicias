@@ -1,0 +1,46 @@
+'use client';
+
+import { Button } from '@/components/ui/Button';
+import { useGameStore } from '@/store/gameStore';
+import { cards } from '@/data/cards';
+import { ArrowRight, X } from 'lucide-react';
+
+export function GameControls() {
+  const nextCard = useGameStore((state) => state.nextCard);
+  const resetGame = useGameStore((state) => state.resetGame);
+  const usedCardIds = useGameStore((state) => state.usedCardIds);
+  const selectedCategories = useGameStore((state) => state.selectedCategories);
+
+  const totalCards = cards.filter((card) =>
+    selectedCategories.includes('limbo') || selectedCategories.includes(card.categoryId)
+  ).length;
+
+  const remainingCards = totalCards - usedCardIds.length;
+
+  const handleNext = () => {
+    nextCard();
+  };
+
+  const handleEnd = () => {
+    if (confirm('¿Seguro que quieres terminar la partida?')) {
+      resetGame();
+      window.location.href = '/';
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="text-center text-sm text-gray-400">
+        Cartas restantes: {remainingCards}
+      </div>
+      <Button onClick={handleNext} size="lg" className="w-full">
+        <ArrowRight className="w-5 h-5 mr-2" />
+        Siguiente Carta
+      </Button>
+      <Button onClick={handleEnd} variant="ghost" size="sm" className="w-full">
+        <X className="w-4 h-4 mr-2" />
+        Terminar Partida
+      </Button>
+    </div>
+  );
+}
