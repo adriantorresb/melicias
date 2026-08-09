@@ -11,16 +11,23 @@ interface CardFlipProps {
 
 export function CardFlip({ isFlipped, frontContent, backContent }: CardFlipProps) {
   return (
-    <div className="relative w-full max-w-sm mx-auto" style={{ perspective: '1000px' }}>
+    <div className="relative w-full h-full" style={{ perspective: '1200px' }}>
       <motion.div
-        className="relative w-full aspect-[3/4]"
+        className="relative w-full h-full"
+        initial={false}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ duration: 0.6, ease: 'easeInOut' }}
+        transition={{ 
+          duration: 0.7, 
+          ease: [0.4, 0, 0.2, 1]
+        }}
         style={{ transformStyle: 'preserve-3d' }}
       >
         <div
           className="absolute inset-0 rounded-2xl"
-          style={{ backfaceVisibility: 'hidden' }}
+          style={{ 
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden'
+          }}
         >
           {frontContent}
         </div>
@@ -28,6 +35,7 @@ export function CardFlip({ isFlipped, frontContent, backContent }: CardFlipProps
           className="absolute inset-0 rounded-2xl"
           style={{
             backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
           }}
         >

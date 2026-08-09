@@ -51,7 +51,7 @@ export function PlayerForm() {
         label="Nombre del jugador"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Ej: María"
+        placeholder="Ej: Adrián"
         error={error}
       />
       <Select

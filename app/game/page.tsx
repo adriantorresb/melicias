@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { PlayerTurn } from '@/components/game/PlayerTurn';
 import { Card } from '@/components/game/Card';
 import { GameControls } from '@/components/game/GameControls';
+import { FireBackground } from '@/components/game/FireBackground';
 import { useGameStore } from '@/store/gameStore';
 
 export default function GamePage() {
@@ -30,12 +31,15 @@ export default function GamePage() {
   }
 
   return (
-    <main className="flex-1 flex flex-col items-center px-4 py-8 max-w-md mx-auto w-full">
-      <PlayerTurn />
-      <div className="flex-1 flex items-center justify-center w-full my-8">
-        <Card />
-      </div>
-      <GameControls />
-    </main>
+    <>
+      <FireBackground />
+      <main className="relative flex-1 flex flex-col items-center px-4 py-8 max-w-md mx-auto w-full z-10">
+        <PlayerTurn />
+        <div className="flex-1 flex items-center justify-center w-full my-8">
+          <Card />
+        </div>
+        <GameControls />
+      </main>
+    </>
   );
 }

@@ -2,21 +2,15 @@
 
 import { motion } from 'framer-motion';
 import { useGameStore } from '@/store/gameStore';
-import { categories } from '@/data/categories';
+
+const THEME_PURPLE = '#9333ea';
 
 export function PlayerTurn() {
   const players = useGameStore((state) => state.players);
   const currentPlayerIndex = useGameStore((state) => state.currentPlayerIndex);
-  const currentCard = useGameStore((state) => state.currentCard);
 
   const currentPlayer = players[currentPlayerIndex];
   if (!currentPlayer) return null;
-
-  const category = currentCard
-    ? categories.find((c) => c.id === currentCard.categoryId)
-    : null;
-
-  const categoryColor = category?.color || '#a855f7';
 
   return (
     <motion.div
@@ -28,7 +22,7 @@ export function PlayerTurn() {
       <p className="text-sm text-gray-400 mb-1">Turno de</p>
       <h2
         className="text-3xl font-bold"
-        style={{ color: categoryColor }}
+        style={{ color: THEME_PURPLE }}
       >
         {currentPlayer.name}
       </h2>

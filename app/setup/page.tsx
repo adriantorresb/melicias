@@ -6,20 +6,28 @@ import { PlayerList } from '@/components/players/PlayerList';
 import { CategorySelector } from '@/components/game/CategorySelector';
 import { Button } from '@/components/ui/Button';
 import { useGameStore } from '@/store/gameStore';
-import { Play } from 'lucide-react';
+import { Play, Trash2 } from 'lucide-react';
 
 export default function SetupPage() {
   const router = useRouter();
   const players = useGameStore((state) => state.players);
   const selectedCategories = useGameStore((state) => state.selectedCategories);
   const startGame = useGameStore((state) => state.startGame);
+  const resetGame = useGameStore((state) => state.resetGame);
 
   const canStart = players.length >= 2 && selectedCategories.length > 0;
+  const hasData = players.length > 0 || selectedCategories.length > 0;
 
   const handleStart = () => {
     if (!canStart) return;
     startGame();
     router.push('/game');
+  };
+
+  const handleClear = () => {
+    if (confirm('¿Seguro que quieres empezar de cero? Se borrarán los jugadores y categorías seleccionados.')) {
+      resetGame();
+    }
   };
 
   return (
@@ -54,9 +62,22 @@ export default function SetupPage() {
           <p className="text-center text-sm text-gray-500">
             {players.length < 2
               ? 'Añade al menos 2 jugadores'
-              : 'Selecciona al menos una categoría'}
+              : 'Selecciona una dificultad'}
           </p>
         )}
+
+        {hasData && (
+          <Button
+            onClick={handleClear}
+            variant="ghost"
+            size="sm"
+            className="w-full text-red-400 hover:text-red-300 hover:bg-red-950/30"
+          >
+            <Trash2 className="w-4 h-4 mr-2" />
+            Limpiar todo y empezar de cero
+          </Button>
+        )}
+
       </div>
     </main>
   );

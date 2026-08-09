@@ -7,6 +7,8 @@ import { categories } from '@/data/categories';
 import { CardFlip } from './CardFlip';
 import { SmokeEffect } from './SmokeEffect';
 
+const THEME_PURPLE = '#9333ea';
+
 export function Card() {
   const currentCard = useGameStore((state) => state.currentCard);
   const currentCardText = useGameStore((state) => state.currentCardText);
@@ -14,6 +16,19 @@ export function Card() {
   const [showSmoke, setShowSmoke] = useState(false);
   const [displayCard, setDisplayCard] = useState(currentCard);
   const [displayText, setDisplayText] = useState(currentCardText);
+
+  // Efecto para animar la primera carta al inicio
+  useEffect(() => {
+    if (currentCard && !isFlipped && currentCard.id === displayCard?.id) {
+      setShowSmoke(true);
+      setTimeout(() => {
+        setIsFlipped(true);
+      }, 200);
+      setTimeout(() => {
+        setShowSmoke(false);
+      }, 900);
+    }
+  }, []);
 
   useEffect(() => {
     if (currentCard && currentCard.id !== displayCard?.id) {
@@ -28,7 +43,7 @@ export function Card() {
 
       setTimeout(() => {
         setShowSmoke(false);
-      }, 900);
+      }, 1000);
     }
   }, [currentCard, currentCardText, displayCard?.id]);
 
@@ -36,12 +51,25 @@ export function Card() {
     ? categories.find((c) => c.id === displayCard.categoryId)
     : null;
 
-  const categoryColor = category?.color || '#a855f7';
+  const categoryColor = category?.color || THEME_PURPLE;
 
   const frontContent = (
-    <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-gray-700 rounded-2xl flex items-center justify-center">
+    <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-gray-700 rounded-2xl flex items-center justify-center shadow-2xl">
       <div className="text-center">
-        <div className="text-6xl mb-4">🎴</div>
+        <motion.div
+          animate={{ 
+            scale: [1, 1.05, 1],
+            rotate: [0, 2, -2, 0]
+          }}
+          transition={{ 
+            duration: 2, 
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          className="text-6xl mb-4"
+        >
+          🎴
+        </motion.div>
         <p className="text-gray-400 text-sm">Toca para revelar</p>
       </div>
     </div>
@@ -49,8 +77,8 @@ export function Card() {
 
   const backContent = (
     <div
-      className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 rounded-2xl p-6 flex flex-col"
-      style={{ borderColor: categoryColor }}
+      className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 rounded-2xl p-6 flex flex-col shadow-2xl"
+      style={{ borderColor: THEME_PURPLE }}
     >
       {category && (
         <div
@@ -72,13 +100,15 @@ export function Card() {
   );
 
   return (
-    <div className="relative">
-      <SmokeEffect isVisible={showSmoke} intensity={12} />
-      <CardFlip
-        isFlipped={isFlipped}
-        frontContent={frontContent}
-        backContent={backContent}
-      />
+    <div className="relative w-full max-w-sm mx-auto">
+      <div className="relative aspect-[3/4]">
+        <SmokeEffect isVisible={showSmoke} intensity={18} color={THEME_PURPLE} />
+        <CardFlip
+          isFlipped={isFlipped}
+          frontContent={frontContent}
+          backContent={backContent}
+        />
+      </div>
     </div>
   );
 }

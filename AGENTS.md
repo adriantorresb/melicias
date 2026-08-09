@@ -9,8 +9,13 @@
 - 3 categorías: Purgatorio, Lujuria, Limbo
 - Cartas de ejemplo (5 por categoría)
 - Animación flip 3D de carta
-- Efecto humo híbrido (CSS + partículas)
-- Estado persistente en localStorage
+- Efecto humo híbrido mejorado (nube central densa + partículas + destellos, color morado #9333ea)
+- Efecto fuego morado (#9333ea) en el fondo de pantalla de juego (llamas + partículas + brillo)
+- Nombre del jugador en turno, borde de carta y efecto humo unificados en morado (#9333ea)
+- Animación de primera carta al inicio
+- Estado persistente en localStorage (por dispositivo/navegador)
+- Pantalla inicio detecta partida guardada: ofrece "Continuar" o "Nueva partida"
+- Botón "Limpiar todo" en setup para empezar de cero
 - Responsive mobile-first
 
 ## Decisiones Técnicas Clave
@@ -31,6 +36,7 @@
 
 ### Lógica del Juego
 - Cartas aleatorias sin repetir (Set de usedCardIds)
+- Selector de categorías excluyente: solo se puede elegir una de las tres dificultades
 - Filtrado por categoría y género del jugador actual
 - Template variables: `{{nombre}}` se reemplaza dinámicamente
 - Turnos rotativos: currentPlayerIndex % players.length
@@ -128,9 +134,10 @@ vercel                   # Deploy a Vercel
 ## Problemas Conocidos
 
 1. **Viewport warning:** Ya solucionado moviendo viewport a export separado en layout.tsx
-2. **Cartas limitadas:** Solo hay 10 cartas de ejemplo, el usuario debe añadir más
-3. **Sin validación de edad:** El juego tiene contenido adulto pero no verifica edad
-4. **Sin modo offline:** Requiere conexión inicial (aunque es estático)
+2. **Efecto humo:** Mejorado con nube central densa, partículas variadas y destellos. Usa color de categoría actual.
+3. **Cartas limitadas:** Solo hay 10 cartas de ejemplo, el usuario debe añadir más
+4. **Sin validación de edad:** El juego tiene contenido adulto pero no verifica edad
+5. **Sin modo offline:** Requiere conexión inicial (aunque es estático)
 
 ## Futuro: Micropagos
 
