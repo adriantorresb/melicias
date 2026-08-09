@@ -1,15 +1,18 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PlayerForm } from '@/components/players/PlayerForm';
 import { PlayerList } from '@/components/players/PlayerList';
 import { CategorySelector } from '@/components/game/CategorySelector';
 import { Button } from '@/components/ui/Button';
+import { Modal } from '@/components/ui/Modal';
 import { useGameStore } from '@/store/gameStore';
 import { Play, Trash2 } from 'lucide-react';
 
 export default function SetupPage() {
   const router = useRouter();
+  const [showClearModal, setShowClearModal] = useState(false);
   const players = useGameStore((state) => state.players);
   const selectedCategories = useGameStore((state) => state.selectedCategories);
   const startGame = useGameStore((state) => state.startGame);
@@ -24,10 +27,9 @@ export default function SetupPage() {
     router.push('/game');
   };
 
-  const handleClear = () => {
-    if (confirm('¿Seguro que quieres empezar de cero? Se borrarán los jugadores y categorías seleccionados.')) {
-      resetGame();
-    }
+  const handleConfirmClear = () => {
+    resetGame();
+    setShowClearModal(false);
   };
 
   return (
@@ -68,7 +70,7 @@ export default function SetupPage() {
 
         {hasData && (
           <Button
-            onClick={handleClear}
+            onClick={() => setShowClearModal(true)}
             variant="ghost"
             size="sm"
             className="w-full text-red-400 hover:text-red-300 hover:bg-red-950/30"
@@ -77,8 +79,18 @@ export default function SetupPage() {
             Limpiar todo y empezar de cero
           </Button>
         )}
-
       </div>
+
+      <Modal
+        isOpen={showClearModal}
+        onClose={() => setShowClearModal(false)}
+        title="¿Empezar de cero?"
+        description="Se borrarán todos los jugadores y la dificultad seleccionada."
+        confirmText="Limpiar todo"
+        cancelText="Cancelar"
+        onConfirm={handleConfirmClear}
+        variant="danger"
+      />
     </main>
   );
 }

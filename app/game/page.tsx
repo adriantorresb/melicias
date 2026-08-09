@@ -1,30 +1,38 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { PlayerTurn } from '@/components/game/PlayerTurn';
 import { Card } from '@/components/game/Card';
 import { GameControls } from '@/components/game/GameControls';
 import { FireBackground } from '@/components/game/FireBackground';
+import { Modal } from '@/components/ui/Modal';
 import { useGameStore } from '@/store/gameStore';
 
 export default function GamePage() {
   const router = useRouter();
+  const [showFinishedModal, setShowFinishedModal] = useState(false);
   const phase = useGameStore((state) => state.phase);
   const currentCard = useGameStore((state) => state.currentCard);
+  const resetGame = useGameStore((state) => state.resetGame);
 
   useEffect(() => {
-    if (phase !== 'playing') {
+    if (phase !== 'playing' && phase !== 'finished') {
       router.push('/setup');
     }
   }, [phase, router]);
 
   useEffect(() => {
     if (phase === 'finished') {
-      alert('¡Se han acabado las cartas! Partida terminada.');
-      router.push('/');
+      setShowFinishedModal(true);
     }
-  }, [phase, router]);
+  }, [phase]);
+
+  const handleFinishGame = () => {
+    resetGame();
+    setShowFinishedModal(false);
+    router.push('/');
+  };
 
   if (phase !== 'playing' || !currentCard) {
     return null;
@@ -40,6 +48,16 @@ export default function GamePage() {
         </div>
         <GameControls />
       </main>
+
+      <Modal
+        isOpen={showFinishedModal}
+        onClose={handleFinishGame}
+        title="¡Partida terminada!"
+        description="Se han acabado las cartas. ¿Quieres volver al inicio?"
+        confirmText="Volver al inicio"
+        cancelText="Volver al inicio"
+        onConfirm={handleFinishGame}
+      />
     </>
   );
 }

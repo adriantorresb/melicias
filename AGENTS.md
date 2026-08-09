@@ -16,6 +16,7 @@
 - Estado persistente en localStorage (por dispositivo/navegador)
 - Pantalla inicio detecta partida guardada: ofrece "Continuar" o "Nueva partida"
 - Botón "Limpiar todo" en setup para empezar de cero
+- Modales propios en lugar de alert()/confirm() del navegador
 - Responsive mobile-first
 
 ## Decisiones Técnicas Clave

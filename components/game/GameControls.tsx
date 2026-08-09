@@ -1,11 +1,14 @@
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { Modal } from '@/components/ui/Modal';
 import { useGameStore } from '@/store/gameStore';
 import { cards } from '@/data/cards';
 import { ArrowRight, X } from 'lucide-react';
 
 export function GameControls() {
+  const [showEndModal, setShowEndModal] = useState(false);
   const nextCard = useGameStore((state) => state.nextCard);
   const resetGame = useGameStore((state) => state.resetGame);
   const usedCardIds = useGameStore((state) => state.usedCardIds);
@@ -21,26 +24,37 @@ export function GameControls() {
     nextCard();
   };
 
-  const handleEnd = () => {
-    if (confirm('¿Seguro que quieres terminar la partida?')) {
-      resetGame();
-      window.location.href = '/';
-    }
+  const handleConfirmEnd = () => {
+    resetGame();
+    window.location.href = '/';
   };
 
   return (
-    <div className="space-y-4">
-      <div className="text-center text-sm text-gray-400">
-        Cartas restantes: {remainingCards}
+    <>
+      <div className="space-y-4">
+        <div className="text-center text-sm text-gray-400">
+          Cartas restantes: {remainingCards}
+        </div>
+        <Button onClick={handleNext} size="lg" className="w-full">
+          <ArrowRight className="w-5 h-5 mr-2" />
+          Siguiente Carta
+        </Button>
+        <Button onClick={() => setShowEndModal(true)} variant="ghost" size="sm" className="w-full">
+          <X className="w-4 h-4 mr-2" />
+          Terminar Partida
+        </Button>
       </div>
-      <Button onClick={handleNext} size="lg" className="w-full">
-        <ArrowRight className="w-5 h-5 mr-2" />
-        Siguiente Carta
-      </Button>
-      <Button onClick={handleEnd} variant="ghost" size="sm" className="w-full">
-        <X className="w-4 h-4 mr-2" />
-        Terminar Partida
-      </Button>
-    </div>
+
+      <Modal
+        isOpen={showEndModal}
+        onClose={() => setShowEndModal(false)}
+        title="¿Terminar partida?"
+        description="Se perderá el progreso actual y volverás al inicio."
+        confirmText="Terminar"
+        cancelText="Cancelar"
+        onConfirm={handleConfirmEnd}
+        variant="danger"
+      />
+    </>
   );
 }
