@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
 import { useGameStore } from '@/store/gameStore';
@@ -8,9 +9,10 @@ import { cards } from '@/data/cards';
 import { ArrowRight, X } from 'lucide-react';
 
 export function GameControls() {
+  const router = useRouter();
   const [showEndModal, setShowEndModal] = useState(false);
   const nextCard = useGameStore((state) => state.nextCard);
-  const resetGame = useGameStore((state) => state.resetGame);
+  const endGame = useGameStore((state) => state.endGame);
   const usedCardIds = useGameStore((state) => state.usedCardIds);
   const selectedCategories = useGameStore((state) => state.selectedCategories);
 
@@ -25,8 +27,9 @@ export function GameControls() {
   };
 
   const handleConfirmEnd = () => {
-    resetGame();
-    window.location.href = '/';
+    endGame();
+    setShowEndModal(false);
+    router.push('/setup');
   };
 
   return (
@@ -49,7 +52,7 @@ export function GameControls() {
         isOpen={showEndModal}
         onClose={() => setShowEndModal(false)}
         title="¿Terminar partida?"
-        description="Se perderá el progreso actual y volverás al inicio."
+        description="Se guardarán los jugadores y la categoría. Podrás iniciar una nueva ronda desde setup."
         confirmText="Terminar"
         cancelText="Cancelar"
         onConfirm={handleConfirmEnd}

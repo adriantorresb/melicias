@@ -20,6 +20,7 @@ interface GameState {
   startGame: () => void;
   nextCard: () => void;
   nextTurn: () => void;
+  endGame: () => void;
   resetGame: () => void;
 }
 
@@ -105,6 +106,17 @@ export const useGameStore = create<GameState>()(
           currentPlayerIndex: (currentPlayerIndex + 1) % players.length,
         });
       },
+
+      endGame: () =>
+        set((state) => ({
+          currentPlayerIndex: 0,
+          currentCard: null,
+          currentCardText: '',
+          usedCardIds: [],
+          phase: 'idle',
+          players: state.players,
+          selectedCategories: state.selectedCategories,
+        })),
 
       resetGame: () =>
         set({

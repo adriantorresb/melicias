@@ -4,29 +4,29 @@ import { motion } from 'framer-motion';
 import { ReactNode } from 'react';
 
 interface CardFlipProps {
-  isFlipped: boolean;
+  rotation: number;
   frontContent: ReactNode;
   backContent: ReactNode;
 }
 
-export function CardFlip({ isFlipped, frontContent, backContent }: CardFlipProps) {
+export function CardFlip({ rotation, frontContent, backContent }: CardFlipProps) {
   return (
     <div className="relative w-full h-full" style={{ perspective: '1200px' }}>
       <motion.div
         className="relative w-full h-full"
         initial={false}
-        animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ 
-          duration: 0.7, 
-          ease: [0.4, 0, 0.2, 1]
+        animate={{ rotateY: rotation }}
+        transition={{
+          duration: 1.8,
+          ease: [0.15, 0.85, 0.35, 1], // ease-out suave: empieza rápido y frena al final
         }}
         style={{ transformStyle: 'preserve-3d' }}
       >
         <div
           className="absolute inset-0 rounded-2xl"
-          style={{ 
+          style={{
             backfaceVisibility: 'hidden',
-            WebkitBackfaceVisibility: 'hidden'
+            WebkitBackfaceVisibility: 'hidden',
           }}
         >
           {frontContent}

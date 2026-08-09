@@ -46,7 +46,7 @@ export default function HomePage() {
           <>
             <Link href="/setup">
               <Button size="lg" className="w-full">
-                Continuar Configuración
+                Nueva Ronda ({players.length} jugadores)
               </Button>
             </Link>
             <Link href="/setup" onClick={handleNewGame}>
@@ -61,7 +61,6 @@ export default function HomePage() {
           </Link>
         )}
       </motion.div>
-
     </main>
   );
 }

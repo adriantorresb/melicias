@@ -10,7 +10,7 @@
 - Cartas de ejemplo (5 por categoría)
 - Animación flip 3D de carta
 - Efecto humo híbrido mejorado (nube central densa + partículas + destellos, color morado #9333ea)
-- Efecto fuego morado (#9333ea) en el fondo de pantalla de juego (llamas + partículas + brillo)
+- Efecto fuego morado (#9333ea) en el fondo de pantalla de juego (llamas + partículas + brillo, versión intensificada)
 - Nombre del jugador en turno, borde de carta y efecto humo unificados en morado (#9333ea)
 - Animación de primera carta al inicio
 - Estado persistente en localStorage (por dispositivo/navegador)
@@ -41,11 +41,13 @@
 - Filtrado por categoría y género del jugador actual
 - Template variables: `{{nombre}}` se reemplaza dinámicamente
 - Turnos rotativos: currentPlayerIndex % players.length
+- Al terminar partida se guardan jugadores y categoría para "Nueva Ronda"
+- Botón "Limpiar todo" es el único que borra jugadores y categoría
 
 ### Animaciones
-- **CardFlip:** rotateY 0→180deg con backface-visibility
-- **SmokeEffect:** 12 partículas con Framer Motion + gradientes CSS
-- Secuencia: humo (300ms) → flip (600ms) → humo disipa (300ms)
+- **CardFlip:** rotación acumulativa de 1080deg (3 vueltas) con easing ease-out
+- **SmokeEffect:** 22 partículas durante el giro de carta
+- Secuencia: humo → giro 3 vueltas (rápido al inicio, lento al final) → humo disipa
 
 ## Cosas a Pulir (Feedback del Usuario)
 

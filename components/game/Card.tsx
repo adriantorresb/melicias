@@ -8,43 +8,39 @@ import { CardFlip } from './CardFlip';
 import { SmokeEffect } from './SmokeEffect';
 
 const THEME_PURPLE = '#9333ea';
+const ROTATION_INCREMENT = 1080; // 3 vueltas completas
 
 export function Card() {
   const currentCard = useGameStore((state) => state.currentCard);
   const currentCardText = useGameStore((state) => state.currentCardText);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [rotation, setRotation] = useState(0);
   const [showSmoke, setShowSmoke] = useState(false);
   const [displayCard, setDisplayCard] = useState(currentCard);
   const [displayText, setDisplayText] = useState(currentCardText);
-
-  // Efecto para animar la primera carta al inicio
-  useEffect(() => {
-    if (currentCard && !isFlipped && currentCard.id === displayCard?.id) {
-      setShowSmoke(true);
-      setTimeout(() => {
-        setIsFlipped(true);
-      }, 200);
-      setTimeout(() => {
-        setShowSmoke(false);
-      }, 900);
-    }
-  }, []);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
-    if (currentCard && currentCard.id !== displayCard?.id) {
-      setShowSmoke(true);
-      setIsFlipped(false);
+    if (!currentCard) return;
+    if (currentCard.id === displayCard?.id) return;
 
-      setTimeout(() => {
-        setDisplayCard(currentCard);
-        setDisplayText(currentCardText);
-        setIsFlipped(true);
-      }, 300);
+    setShowSmoke(true);
+    setIsAnimating(true);
 
-      setTimeout(() => {
-        setShowSmoke(false);
-      }, 1000);
-    }
+    const changeContentTimer = setTimeout(() => {
+      setDisplayCard(currentCard);
+      setDisplayText(currentCardText);
+      setRotation((prev) => prev + ROTATION_INCREMENT);
+    }, 200);
+
+    const hideSmokeTimer = setTimeout(() => {
+      setShowSmoke(false);
+      setIsAnimating(false);
+    }, 1900);
+
+    return () => {
+      clearTimeout(changeContentTimer);
+      clearTimeout(hideSmokeTimer);
+    };
   }, [currentCard, currentCardText, displayCard?.id]);
 
   const category = displayCard
@@ -57,14 +53,14 @@ export function Card() {
     <div className="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-gray-700 rounded-2xl flex items-center justify-center shadow-2xl">
       <div className="text-center">
         <motion.div
-          animate={{ 
+          animate={{
             scale: [1, 1.05, 1],
-            rotate: [0, 2, -2, 0]
+            rotate: [0, 2, -2, 0],
           }}
-          transition={{ 
-            duration: 2, 
+          transition={{
+            duration: 2,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: 'easeInOut',
           }}
           className="text-6xl mb-4"
         >
@@ -102,10 +98,10 @@ export function Card() {
   return (
     <div className="relative w-full max-w-sm mx-auto">
       <div className="relative aspect-[3/4]">
-        <SmokeEffect isVisible={showSmoke} intensity={18} color={THEME_PURPLE} />
+        <SmokeEffect isVisible={showSmoke} intensity={isAnimating ? 22 : 0} color={THEME_PURPLE} />
         <CardFlip
-          isFlipped={isFlipped}
-          frontContent={frontContent}
+          rotation={rotation}
+          frontContent={backContent}
           backContent={backContent}
         />
       </div>

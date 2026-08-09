@@ -14,7 +14,7 @@ export default function GamePage() {
   const [showFinishedModal, setShowFinishedModal] = useState(false);
   const phase = useGameStore((state) => state.phase);
   const currentCard = useGameStore((state) => state.currentCard);
-  const resetGame = useGameStore((state) => state.resetGame);
+  const endGame = useGameStore((state) => state.endGame);
 
   useEffect(() => {
     if (phase !== 'playing' && phase !== 'finished') {
@@ -29,9 +29,9 @@ export default function GamePage() {
   }, [phase]);
 
   const handleFinishGame = () => {
-    resetGame();
+    endGame();
     setShowFinishedModal(false);
-    router.push('/');
+    router.push('/setup');
   };
 
   if (phase !== 'playing' || !currentCard) {
@@ -53,9 +53,9 @@ export default function GamePage() {
         isOpen={showFinishedModal}
         onClose={handleFinishGame}
         title="¡Partida terminada!"
-        description="Se han acabado las cartas. ¿Quieres volver al inicio?"
-        confirmText="Volver al inicio"
-        cancelText="Volver al inicio"
+        description="Se han acabado las cartas. Los jugadores se han guardado para una nueva ronda."
+        confirmText="Volver a setup"
+        cancelText="Volver a setup"
         onConfirm={handleFinishGame}
       />
     </>
